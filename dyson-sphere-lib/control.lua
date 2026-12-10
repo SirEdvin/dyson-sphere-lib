@@ -35,7 +35,10 @@ script.on_event("dyson-receiver-click", on_receiver_click_handler)
 script.on_event(defines.events.on_space_platform_changed_state, function(e) platformArrived(e) end)
 script.on_event(defines.events.on_rocket_launched, function(e) rocketLaunched(e) end)
 script.on_event(defines.events.on_rocket_launch_ordered, function(e) rocketLaunched(e) end)
-script.on_event(defines.events.on_console_command, function(e) command(e) end)
+-- Registered, so the game no longer prints "Unknown command" after it. Admin only (checked in command()).
+commands.add_command("dysonmod", { "command-help.dysonmod" }, function(c)
+    command({ command = c.name, parameters = c.parameter or "", player_index = c.player_index })
+end)
 
 local built_events = {
     defines.events.on_robot_built_entity,

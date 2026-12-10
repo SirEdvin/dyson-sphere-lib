@@ -1,12 +1,14 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.0
-Date: 2026.12.08
+Date: 2026.12.10
   Info:
     - Forked from SLP - Dyson Sphere Reworked Fork 1.0.3 by beomyo, itself a fork of SLP - Dyson Sphere Reworked by SLywnow.
   Changes:
     - The mod is now a library: it defines no sun orbit of its own. Another mod creates them with dyson_sphere_lib.add_sun.
     - One satellite pool per sun. A receiver draws from the pool of the system its planet or platform is in.
     - A platform receiver that enters another system drops its satellites and is assigned again there.
-    - The /dysonmod dyson command takes a pool name and is limited to admins.
+    - The /dysonmod dyson command takes a pool name, is limited to admins and is a registered command.
+    - The outer sun location is named "Outer Stellar Orbit" by default (was "Stellar Core Orbit").
+    - Fixed loading on Factorio 2.1.25 (fuel_categories).
     - Added the remote interface "dyson-sphere-lib" (satellites, assign).
     - Receiver status texts are localised.
