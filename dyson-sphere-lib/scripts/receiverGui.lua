@@ -8,24 +8,9 @@ local RECEIVER_SET = {
 local function get_uid() return storage.receiver_gui_entity end
 local function get_max() return storage.receiver_gui_max end
 
-local function get_total_assigned()
-    local total = 0
-    for uid, count in pairs(storage.receiver_satellites or {}) do
-        local entity = storage.generators[uid]
-        if entity and entity.valid then
-            total = total + count
-        else
-            storage.receiver_satellites[uid] = nil
-        end
-    end
-    return total
-end
-
 local function calc_max_available(uid)
-    local total = storage.dysonsphere or 0
-    local assigned = get_total_assigned()
-    local old = storage.receiver_satellites[uid] or 0
-    return math.max(0, total - assigned + old)
+    local entity = storage.generators[uid]
+    return entity and entity.valid and max_available(entity) or 0
 end
 
 local function find_child(element, name)
@@ -52,7 +37,7 @@ function open_receiver_gui(player, entity)
     close_receiver_gui(player)
 
     local uid = entity.unit_number
-    local assigned = storage.receiver_satellites[uid] or 0
+    local pool, assigned = receiver_assignment(entity)
     local max_avail = calc_max_available(uid)
     local efficiency = get_efficiency(entity.name)
     local power_per_sat = settings.global["ds-satellite-power"].value * 1000000
@@ -74,7 +59,7 @@ function open_receiver_gui(player, entity)
     tbl.add({ type = "label", caption = { "gui.ds-receiver-gui-efficiency-label" }, style = "bold_label" })
     tbl.add({ type = "label", caption = { "gui.ds-receiver-gui-efficiency-value", math.floor(efficiency * 100) } })
     tbl.add({ type = "label", caption = { "gui.ds-receiver-gui-total-sats-label" }, style = "bold_label" })
-    tbl.add({ type = "label", name = "ds_total_sats_label", caption = tostring(storage.dysonsphere or 0) })
+    tbl.add({ type = "label", name = "ds_total_sats_label", caption = tostring(pool and storage.dysonsphere[pool] or 0) })
     tbl.add({ type = "label", caption = { "gui.ds-receiver-gui-available-label" }, style = "bold_label" })
     tbl.add({ type = "label", name = "ds_available_label", caption = tostring(max_avail) })
 
@@ -151,11 +136,7 @@ function apply_receiver_assignment(player)
     if not (frame and frame.valid) then return end
 
     local slider = frame["ds_assign_flow"] and frame["ds_assign_flow"]["ds_satellite_slider"]
-    local new_count = slider and slider.valid and math.floor(slider.slider_value) or 0
-    new_count = math.min(new_count, calc_max_available(uid))
-
-    storage.receiver_satellites[uid] = new_count
-    change_output()
+    local new_count = assign_receiver(entity, slider and slider.valid and slider.slider_value or 0)
     close_receiver_gui(player)
     player.print({ "info-message.ds-receiver-assigned", new_count })
 end

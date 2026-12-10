@@ -1,13 +1,17 @@
 {
-    "name": "slp-dyson-sphere-beomyo",
-    "version": "1.0.3",
+    "name": "dyson-sphere-lib",
+    "version": "0.1.0",
     "factorio_version": "2.1",
-    "title": "SLP - Dyson Sphere Reworked Fork",
-    "author": "beomyo",
-    "description": "Who needs a fusion reactor when you have the whole sun? Steer the starship directly into its orbit and channel an incredible amount of energy where you need it with new technologies. The main thing is not to forget to leave the ship before departure! Make dyson sphere near star and forget about other energy sources in planets and in space!",
+    "title": "Dyson Sphere Library",
+    "author": "SirEdvin, beomyo, SLywnow",
+    "homepage": "https://github.com/SirEdvin/dyson-sphere-lib",
+    "description": "Library: Dyson sphere satellites, receivers and researches with no sun of its own. Another mod calls dyson_sphere_lib.add_sun{...} to create a sun orbit per star, each with its own satellite pool. Does nothing until a mod defines a sun. Fork of SLP - Dyson Sphere Reworked.",
     "dependencies": [
-        "base >= 0.2.0",
-        "space-age"
+        "base >= 2.1.0",
+        "space-age",
+        "! slp-dyson-sphere-beomyo",
+        "! slp-dyson-sphere-reworked",
+        "! slp-dyson-sphere-reworked-jsquared"
     ],
     "space_travel_required": true
 }

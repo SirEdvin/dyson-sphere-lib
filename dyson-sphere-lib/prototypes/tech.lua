@@ -3,16 +3,11 @@ data:extend(
   {
 	type = "technology",
     name = "planet-discovery-sunorbit",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/tech/sun.png",
+    icon = "__dyson-sphere-lib__/graphics/tech/sun.png",
     icon_size = 512,
     essential = true,
     effects =
     {
-      {
-        type = "unlock-space-location",
-        space_location = "slp-solar-system-sun",
-        use_icon_overlay_constant = true
-      },
 	  {
         type = "unlock-recipe",
         recipe = "slp-sun-fuel"
@@ -36,7 +31,7 @@ data:extend(
   {
 	type = "technology",
     name = "slp-sunpack",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/tech/sun-science-pack-tech.png",
+    icon = "__dyson-sphere-lib__/graphics/tech/sun-science-pack-tech.png",
     icon_size = 256,
     essential = true,
     effects =
@@ -57,7 +52,7 @@ data:extend(
   {
 	type = "technology",
     name = "slp-fuel-mk2",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/tech/plasma-fuel.png",
+    icon = "__dyson-sphere-lib__/graphics/tech/plasma-fuel.png",
     icon_size = 256,
     essential = false,
     effects =
@@ -85,16 +80,11 @@ data:extend(
   {
 	  type = "technology",
     name = "slp-solar-system-sun2",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/tech/sun2.png",
+    icon = "__dyson-sphere-lib__/graphics/tech/sun2.png",
     icon_size = 512,
     essential = false,
     effects =
     {
-      {
-        type = "unlock-space-location",
-        space_location = "slp-solar-system-sun2",
-        use_icon_overlay_constant = true
-      },
       {
         type = "unlock-recipe",
         recipe = "slp-ds-thruster-fuel-double"
@@ -124,7 +114,7 @@ data:extend(
   {
 	  type = "technology",
     name = "slp-dyson-sphere",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/tech/dyson-sphere.png",
+    icon = "__dyson-sphere-lib__/graphics/tech/dyson-sphere.png",
     icon_size = 512,
     essential = false,
     effects =
@@ -169,7 +159,7 @@ data:extend(
   {
 	  type = "technology",
     name = "slp-dyson-sphere-grounded",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk1.png",
+    icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk1.png",
     icon_size = 512,
     essential = false,
     effects =
@@ -206,7 +196,7 @@ data:extend(
   {
 	  type = "technology",
     name = "ds-energy-loader-mk2",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk2.png",
+    icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk2.png",
     icon_size = 512,
     essential = false,
     effects =
@@ -240,7 +230,7 @@ data:extend(
   {
 	  type = "technology",
     name = "ds-energy-loader-mk3",
-    icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk3.png",
+    icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk3.png",
     icon_size = 512,
     essential = false,
     effects =

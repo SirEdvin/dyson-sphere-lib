@@ -10,7 +10,7 @@ data:extend(
 		{
 			type = "item",
 			name = "slp-ds-satellite",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/icons/dyson-swarm-part.png",
+			icon = "__dyson-sphere-lib__/graphics/icons/dyson-swarm-part.png",
 			icon_size = 512,
 			icon_mipmaps = 4,
 			subgroup = "space-dysongroup",
@@ -61,7 +61,7 @@ data:extend(
 		{
 			type = "item",
 			name = "slp-ds-planet-satellite",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/icons/planet-swarm-part.png",
+			icon = "__dyson-sphere-lib__/graphics/icons/planet-swarm-part.png",
 			icon_size = 512,
 			icon_mipmaps = 4,
 			subgroup = "space-dysongroup",
@@ -97,7 +97,7 @@ data:extend(
 		{
 			type = "item",
 			name = "ds-entangled-core",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/icons/ds-entangled-core.png",
+			icon = "__dyson-sphere-lib__/graphics/icons/ds-entangled-core.png",
 			icon_size = 512,
 			icon_mipmaps = 4,
 			subgroup = "space-dysongroup",
@@ -138,7 +138,7 @@ data:extend(
 			animation_speed = 0.3,
 			frame_count = 30,
 			line_length = 6,
-			filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-loader/animation.png",
+			filename = "__dyson-sphere-lib__/graphics/ds-energy-loader/animation.png",
 			priority = "high",
 			shift = { 0, -1 },
 			scale = 0.095,
@@ -148,7 +148,7 @@ data:extend(
 		{
 			type = "electric-energy-interface",
 			name = "ds-energy-small-loader",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-loader/icon.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-loader/icon.png",
 			icon_size = 512,
 			flags = { "placeable-neutral", "placeable-player", "player-creation" },
 			minable = { hardness = 0.2, mining_time = 0.5, result = "ds-energy-small-loader" },
@@ -176,7 +176,7 @@ data:extend(
 				layers =
 				{
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-loader/main.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-loader/main.png",
 						priority = "high",
 						width = 1330,
 						height = 1108,
@@ -184,7 +184,7 @@ data:extend(
 						scale = 0.095,
 					},
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-loader/shadow.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-loader/shadow.png",
 						priority = "high",
 						width = 1330,
 						height = 1108,
@@ -202,7 +202,7 @@ data:extend(
 		{
 			type = "item",
 			name = "ds-energy-small-loader",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-loader/icon.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-loader/icon.png",
 			icon_size = 512,
 			icon_mipmaps = 4,
 			subgroup = "space-dysongroup",
@@ -233,7 +233,7 @@ data:extend(
 			animation_speed = 0.2,
 			frame_count = 29,
 			line_length = 6,
-			filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_off.png",
+			filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_off.png",
 			priority = "high",
 			shift = { 0, -1.55 },
 			scale = 0.12,
@@ -246,7 +246,7 @@ data:extend(
 			animation_speed = 0.2,
 			frame_count = 29,
 			line_length = 6,
-			filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_mk1.png",
+			filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_mk1.png",
 			priority = "high",
 			shift = { 0, -1.55 },
 			scale = 0.12,
@@ -259,7 +259,7 @@ data:extend(
 			animation_speed = 0.2,
 			frame_count = 29,
 			line_length = 6,
-			filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_mk2.png",
+			filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_mk2.png",
 			priority = "high",
 			shift = { 0, -1.55 },
 			scale = 0.12,
@@ -272,7 +272,7 @@ data:extend(
 			animation_speed = 0.2,
 			frame_count = 29,
 			line_length = 6,
-			filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_mk3.png",
+			filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_mk3.png",
 			priority = "high",
 			shift = { 0, -1.55 },
 			scale = 0.12,
@@ -284,7 +284,7 @@ data:extend(
 		{
 			type = "electric-energy-interface",
 			name = "ds-energy-loader-mk1",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk1.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk1.png",
 			icon_size = 512,
 			flags = { "placeable-neutral", "placeable-player", "player-creation" },
 			minable = { hardness = 0.2, mining_time = 1, result = "ds-energy-loader-mk1" },
@@ -312,7 +312,7 @@ data:extend(
 				layers =
 				{
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_main.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_main.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -320,7 +320,7 @@ data:extend(
 						scale = 0.095,
 					},
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_shadow.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_shadow.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -338,7 +338,7 @@ data:extend(
 		{
 			type = "electric-energy-interface",
 			name = "ds-energy-loader-mk2",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk2.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk2.png",
 			icon_size = 512,
 			flags = { "placeable-neutral", "placeable-player", "player-creation" },
 			minable = { hardness = 0.2, mining_time = 1, result = "ds-energy-loader-mk2" },
@@ -366,7 +366,7 @@ data:extend(
 				layers =
 				{
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_main.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_main.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -374,7 +374,7 @@ data:extend(
 						scale = 0.095,
 					},
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_shadow.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_shadow.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -392,7 +392,7 @@ data:extend(
 		{
 			type = "electric-energy-interface",
 			name = "ds-energy-loader-mk3",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk3.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk3.png",
 			icon_size = 512,
 			flags = { "placeable-neutral", "placeable-player", "player-creation" },
 			minable = { hardness = 0.2, mining_time = 1, result = "ds-energy-loader-mk3" },
@@ -420,7 +420,7 @@ data:extend(
 				layers =
 				{
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_main.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_main.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -428,7 +428,7 @@ data:extend(
 						scale = 0.095,
 					},
 					{
-						filename = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/hologram_shadow.png",
+						filename = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/hologram_shadow.png",
 						priority = "high",
 						width = 800,
 						height = 1260,
@@ -447,7 +447,7 @@ data:extend(
 		{
 			type = "item",
 			name = "ds-energy-loader-mk1",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk1.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk1.png",
 			icon_size = 512,
 			subgroup = "space-dysongroup",
 			order = "c-f-a",
@@ -458,7 +458,7 @@ data:extend(
 		{
 			type = "item",
 			name = "ds-energy-loader-mk2",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk2.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk2.png",
 			icon_size = 512,
 			subgroup = "space-dysongroup",
 			order = "c-f-b",
@@ -469,7 +469,7 @@ data:extend(
 		{
 			type = "item",
 			name = "ds-energy-loader-mk3",
-			icon = "__slp-dyson-sphere-beomyo__/graphics/ds-energy-big-loader/icon-mk3.png",
+			icon = "__dyson-sphere-lib__/graphics/ds-energy-big-loader/icon-mk3.png",
 			icon_size = 512,
 			subgroup = "space-dysongroup",
 			order = "c-f-c",

@@ -1,18 +1,12 @@
 ---------------------------------------------------------------------------------------------------
-Version: 1.0.3
-Date: 2026.08.29
+Version: 0.1.0
+Date: 2026.12.08
+  Info:
+    - Forked from SLP - Dyson Sphere Reworked Fork 1.0.3 by beomyo, itself a fork of SLP - Dyson Sphere Reworked by SLywnow.
   Changes:
-    - 修复了api报错
----------------------------------------------------------------------------------------------------
-Version: 1.0.1
-Date: 2026.05.22
-  Changes:
-    - 设置项功率单位改为MW
-    - 添加了tips-and-tricks
-    - 地面接收器不能在太空放置
-    - 删除了一个设置项
----------------------------------------------------------------------------------------------------
-Version: 1.0.0
-Date: 2026.05.15
-  Changes:
-    - 初始版本
+    - The mod is now a library: it defines no sun orbit of its own. Another mod creates them with dyson_sphere_lib.add_sun.
+    - One satellite pool per sun. A receiver draws from the pool of the system its planet or platform is in.
+    - A platform receiver that enters another system drops its satellites and is assigned again there.
+    - The /dysonmod dyson command takes a pool name and is limited to admins.
+    - Added the remote interface "dyson-sphere-lib" (satellites, assign).
+    - Receiver status texts are localised.

@@ -32,24 +32,71 @@ local function init_storage_fields()
         generators_text2 = {},
         dysonloader = {},
         dysonloaderdone = {},
-        dysonsphere = 0
+        dysonsphere = {},  -- pool -> delivered satellites
+        receiver_pool = {} -- receiver unit_number -> pool its assignment was made in
     }
     for k, v in pairs(defaults) do
         if storage[k] == nil then storage[k] = v end
     end
 end
 
-function get_total_assigned()
+local sites -- prototype data is the same on every peer, so this cache cannot desync
+local function get_sites()
+    sites = sites or prototypes.mod_data["dyson-sphere-lib"].data
+    return sites
+end
+
+-- Pool a surface draws from: its planet's, or for a platform the location it is at (while flying: the last one).
+function pool_of(surface)
+    local platform = surface.platform
+    local location
+    if platform then
+        location = platform.space_location or platform.last_visited_space_location
+    else
+        location = surface.planet
+    end
+    return location and get_sites().pool_of[location.name] or get_sites().default
+end
+
+-- Returns the receiver's pool and the satellites it holds there. A receiver that entered another pool drops its
+-- old assignment; outside every pool it keeps the assignment but gets nothing.
+function receiver_assignment(entity)
+    local uid, pool = entity.unit_number, pool_of(entity.surface)
+    if not pool then return nil, 0 end
+    if storage.receiver_pool[uid] ~= pool then
+        storage.receiver_pool[uid], storage.receiver_satellites[uid] = pool, nil
+    end
+    return pool, storage.receiver_satellites[uid] or 0
+end
+
+function get_total_assigned(pool)
     init_storage_fields()
     local total = 0
     for uid, count in pairs(storage.receiver_satellites) do
         if storage.generators[uid] and storage.generators[uid].valid then
-            total = total + count
+            if storage.receiver_pool[uid] == pool then total = total + count end
         else
             storage.receiver_satellites[uid] = nil
         end
     end
     return total
+end
+
+-- Satellites this receiver could hold: what its pool has free plus what it already holds.
+function max_available(entity)
+    local pool, old = receiver_assignment(entity)
+    if not pool then return 0 end
+    return math.max(0, (storage.dysonsphere[pool] or 0) - get_total_assigned(pool) + old)
+end
+
+-- Assign up to `count` satellites of the receiver's current pool to it. Returns the count assigned.
+function assign_receiver(entity, count)
+    init_storage_fields()
+    if not (entity and entity.valid and storage.generators[entity.unit_number]) then return 0 end
+    count = math.max(0, math.min(math.floor(tonumber(count) or 0), max_available(entity)))
+    if pool_of(entity.surface) then storage.receiver_satellites[entity.unit_number] = count end
+    change_output()
+    return count
 end
 
 function splitString(input, delimiter)
@@ -66,21 +113,24 @@ function command(event)
 
     local parts = splitString(event.parameters, " ")
     local cmd = parts[1]
-    local player = game.players[event.player_index]
+    local player = event.player_index and game.players[event.player_index]
+    if not (player and player.admin) then return end -- it creates satellites from nothing
 
-    if cmd == "dyson" then
-        local action = parts[2]
-        local num = tonumber(parts[3])
+    if cmd == "dyson" then -- /dysonmod dyson <pool> set|add|get [n]
+        local pool = parts[2]
+        local action = parts[3]
+        local num = tonumber(parts[4])
+        if not pool then return end
         if action == "set" and num then
-            storage.dysonsphere = num
-            player.print("Number of dyson satellites changed to " .. storage.dysonsphere)
+            storage.dysonsphere[pool] = num
+            player.print("Number of dyson satellites in " .. pool .. " changed to " .. num)
             change_output()
         elseif action == "add" and num then
-            storage.dysonsphere = storage.dysonsphere + num
-            player.print("Number of dyson satellites changed to " .. storage.dysonsphere)
+            storage.dysonsphere[pool] = (storage.dysonsphere[pool] or 0) + num
+            player.print("Number of dyson satellites in " .. pool .. " changed to " .. storage.dysonsphere[pool])
             change_output()
         elseif action == "get" then
-            player.print("Number of dyson satellites is " .. storage.dysonsphere)
+            player.print("Number of dyson satellites in " .. pool .. " is " .. (storage.dysonsphere[pool] or 0))
         end
     elseif cmd == "planet" then
         local planet = parts[2]
@@ -105,8 +155,13 @@ end
 
 function platformArrived(event)
     local platform = event.platform
-    if not (platform and platform.space_location and platform.space_location.name == "slp-solar-system-sun2") then return end
+    if not platform then return end
     init_storage_fields()
+    local pool = platform.space_location and get_sites().delivery[platform.space_location.name]
+    if not pool then
+        change_output(platform) -- its receivers follow the system it is in
+        return
+    end
 
     local total_taken = 0
     local hub = platform.hub
@@ -139,16 +194,19 @@ function platformArrived(event)
     end
 
     if total_taken > 0 then
-        storage.dysonsphere = storage.dysonsphere + total_taken
+        storage.dysonsphere[pool] = (storage.dysonsphere[pool] or 0) + total_taken
         change_output()
 
-        local power = storage.dysonsphere * settings.global["ds-satellite-power"].value * 1000000
-        local available = storage.dysonsphere - get_total_assigned()
+        local total = storage.dysonsphere[pool]
+        local power = total * settings.global["ds-satellite-power"].value * 1000000
+        local available = total - get_total_assigned(pool)
         for _, player in pairs(game.players) do
             if settings.get_player_settings(player.index)["ds-show-messages-dyson"].value then
-                player.print({ "info-message.ds-sun2-detail", storage.dysonsphere, format_power(power), available })
+                player.print({ "info-message.ds-sun2-detail", total, format_power(power), available })
             end
         end
+    else
+        change_output(platform)
     end
 
 end
@@ -210,6 +268,7 @@ function remove_entity(entity)
     local uid = entity.unit_number
     if entity.valid then
         if storage.receiver_satellites then storage.receiver_satellites[uid] = nil end
+        if storage.receiver_pool then storage.receiver_pool[uid] = nil end
         if storage.generators then storage.generators[uid] = nil end
 
         local function destroy(k)
@@ -236,14 +295,17 @@ function remove_entity(entity)
     end
 end
 
-function change_output()
+-- only_platform: refresh just the receivers on that platform (its location changed).
+function change_output(only_platform)
     init_storage_fields()
     local power_per_sat = settings.global["ds-satellite-power"].value * 1000000 / 60
     local relay_needed = settings.global["ds-relay-required"].value
 
     for uid, entity in pairs(storage.generators) do
-        if entity and entity.valid then
-            local assigned = storage.receiver_satellites[uid] or 0
+        if entity and entity.valid and only_platform and entity.surface.platform ~= only_platform then
+            -- untouched
+        elseif entity and entity.valid then
+            local pool, assigned = receiver_assignment(entity)
             local efficiency = get_efficiency(entity.name)
 
             local can_produce = (entity.name == "ds-energy-small-loader") or
@@ -253,8 +315,8 @@ function change_output()
             local power = (can_produce and assigned > 0) and (assigned * power_per_sat * efficiency) or 0
             entity.power_production = power
             entity.electric_buffer_size = math.max(power, 1)
-            update_receiver_display(entity, assigned, storage.dysonsphere or 0, can_produce, relay_needed, efficiency,
-                power_per_sat * 60)
+            update_receiver_display(entity, assigned, pool and storage.dysonsphere[pool] or 0, can_produce, relay_needed,
+                efficiency, power_per_sat * 60)
         elseif entity then
             remove_entity(entity)
         end
@@ -296,7 +358,7 @@ function update_receiver_display(entity, assigned, total_sats, can_produce, rela
             only_in_alt_mode = true, alignment = "center"
         }
         storage.generators_text2[uid] = rendering.draw_text {
-            text = string.format("效率 %d%% %s", math.floor(efficiency * 100), format_power(power)),
+            text = { "info-message.ds-receiver-efficiency", math.floor(efficiency * 100), format_power(power) },
             scale = 1, color = color, surface = entity.surface,
             target = { entity = entity, offset = { 0, -2.15 } },
             only_in_alt_mode = true, alignment = "center"
@@ -304,7 +366,7 @@ function update_receiver_display(entity, assigned, total_sats, can_produce, rela
     else
         local progress = math.floor(math.min((storage.dysonloader[entity.surface.name] or 0) / relay_needed, 1) * 100)
         storage.generators_text[uid] = rendering.draw_text {
-            text = "建设中:", scale = 1, color = color,
+            text = { "info-message.ds-receiver-building" }, scale = 1, color = color,
             surface = entity.surface, target = { entity = entity, offset = { 0, -2.55 } },
             only_in_alt_mode = true, alignment = "center"
         }
@@ -346,8 +408,8 @@ function check_planet(surface)
     else
         for _, entity in pairs(storage.generators) do
             if entity and entity.valid and entity.surface == surface then
-                local assigned = storage.receiver_satellites[entity.unit_number] or 0
-                update_receiver_display(entity, assigned, storage.dysonsphere or 0, false, required,
+                local pool, assigned = receiver_assignment(entity)
+                update_receiver_display(entity, assigned, pool and storage.dysonsphere[pool] or 0, false, required,
                     get_efficiency(entity.name), settings.global["ds-satellite-power"].value * 1000000)
             end
         end

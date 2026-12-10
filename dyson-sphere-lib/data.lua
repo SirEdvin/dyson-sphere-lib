@@ -1,7 +1,7 @@
-require("prototypes.sun-orbit")
 require("prototypes.space-objs")
 require("prototypes.dyson-sphere")
 require("prototypes.tech")
+dyson_sphere_lib = require("api") -- global: other mods call dyson_sphere_lib.add_sun{...} in their data stage
 table.insert(data.raw.lab["lab"].inputs, "slp-sun-science-pack")
 table.insert(data.raw.lab["biolab"].inputs, "slp-sun-science-pack")
 data:extend({
@@ -16,9 +16,8 @@ data:extend({
 data:extend({ {
   type = "tips-and-tricks-item",
   name = "sunorbit-beomyo",
-  tag = "[space-location=slp-solar-system-sun2]",
   category = "space-age",
-  order = data.raw["space-location"]["slp-solar-system-sun"].order,
+  order = "b[solar-system-edge]",
   trigger = {
     type = "research",
     technology = "planet-discovery-sunorbit"

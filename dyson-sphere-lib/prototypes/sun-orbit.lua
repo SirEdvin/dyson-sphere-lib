@@ -9,7 +9,7 @@ local item_effects = require("__space-age__.prototypes.item-effects")
 --asteroids
 local plasma=table.deepcopy(data.raw["asteroid-chunk"]["carbonic-asteroid-chunk"])
 plasma.name = "slp-plasma-chunk"
-plasma.icon = "__slp-dyson-sphere-beomyo__/graphics/icons/plasma.png"
+plasma.icon = "__dyson-sphere-lib__/graphics/icons/plasma.png"
 plasma.dying_trigger_effect = nil
 plasma.minable  = 
 {
@@ -35,7 +35,7 @@ plasma.graphics_set =
      	 ambient_light = {1, 1, 1},
 	 	 sprite = 
 		{
-			filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-chunk.png",
+			filename = "__dyson-sphere-lib__/graphics/orbit/plasma-chunk.png",
 			priority = "medium",
 			width = 256,
 			height = 256,
@@ -46,7 +46,7 @@ plasma.graphics_set =
 
 local plasmaasteroid=table.deepcopy(data.raw["asteroid"]["medium-promethium-asteroid"])
 plasmaasteroid.name = "slp-plasma-asteroid"
-plasmaasteroid.icon = "__slp-dyson-sphere-beomyo__/graphics/icons/plasma-asteroid.png"
+plasmaasteroid.icon = "__dyson-sphere-lib__/graphics/icons/plasma-asteroid.png"
 plasmaasteroid.resistances =
 {
   {
@@ -80,19 +80,19 @@ plasmaasteroid.graphics_set =
 		-- 	{
 		-- 		color_texture =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-1.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-1.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		normal_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-1n.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-1n.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		roughness_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-1r.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-1r.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			}
@@ -100,19 +100,19 @@ plasmaasteroid.graphics_set =
 		-- 	{
 		-- 		color_texture =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-2.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-2.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		normal_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-n.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-n.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		roughness_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-r.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-r.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			}
@@ -120,19 +120,19 @@ plasmaasteroid.graphics_set =
 		-- 	{
 		-- 		color_texture =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-3.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-3.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		normal_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-n.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-n.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		roughness_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-r.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-r.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			}
@@ -140,19 +140,19 @@ plasmaasteroid.graphics_set =
 		-- 	{
 		-- 		color_texture =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-4.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-4.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		normal_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-n.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-n.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			},
 		-- 		roughness_map =
 		-- 			{
-		-- 				filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-r.png",
+		-- 				filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-r.png",
 		-- 				size =  512,
 		-- 				scale = 0.25
 		-- 			}
@@ -160,7 +160,7 @@ plasmaasteroid.graphics_set =
 		-- },
 		sprite = 
 		{
-			filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-asteroid-1.png",
+			filename = "__dyson-sphere-lib__/graphics/orbit/plasma-asteroid-1.png",
 			priority = "medium",
 			width = 512,
 			height = 512,
@@ -185,7 +185,7 @@ plasmaasteroid.factoriopedia_simulation = nil
 
 local waveasteroid=table.deepcopy(data.raw["asteroid-chunk"]["carbonic-asteroid-chunk"])
 waveasteroid.name = "slp-plasmawave-asteroid"
-waveasteroid.icon = "__slp-dyson-sphere-beomyo__/graphics/icons/plasma-asteroid.png"
+waveasteroid.icon = "__dyson-sphere-lib__/graphics/icons/plasma-asteroid.png"
 waveasteroid.hidden_in_factoriopedia=true
 waveasteroid.hidden = true
 -- waveasteroid.is_military_target=false
@@ -215,7 +215,7 @@ waveasteroid.graphics_set =
 		ambient_light = {1, 1, 1},
 		sprite = 
 		{
-			filename = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasmawave-asteroid.png",
+			filename = "__dyson-sphere-lib__/graphics/orbit/plasmawave-asteroid.png",
 			priority = "medium",
 			width = 512,
 			height = 512,
@@ -527,7 +527,7 @@ data:extend(
 	{
 		type = "item",
 		name = "slp-plasma-chunk",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/orbit/plasma-chunk.png",
+		icon = "__dyson-sphere-lib__/graphics/orbit/plasma-chunk.png",
 		icon_size = 256,
 		subgroup = "space-material",
 		order = "f-a",
@@ -541,69 +541,13 @@ data:extend(
 		random_tint_color = { 1.0, 1.0, 1.0, 1.0 }
 	},
 	plasma, plasmaasteroid, waveasteroid,
-	{
-		type = "space-location",
-		name = "slp-solar-system-sun",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/icons/sun_icon.png",
-		starmap_icon = "__slp-dyson-sphere-beomyo__/graphics/orbit/sun.png",
-		starmap_icon_size = 512,
-		order = "b[solar-system-edge]",
-		subgroup = "planets",
-		gravity_pull = 20,
-		distance = 6,
-		orientation = 0.25,
-		magnitude = 1.0,
-		label_orientation = 0.15,
-		asteroid_spawn_influence = 1,
-		asteroid_spawn_definitions = asteroid_spawns,
-		solar_power_in_space = 5000
-	},
-	{
-		type = "space-location",
-		name = "slp-solar-system-sun2",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/icons/sun2.png",
-		icon_size = 512,
-		starmap_icon = "__slp-dyson-sphere-beomyo__/graphics/orbit/sun2.png",
-		starmap_icon_size = 512,
-		order = "с[solar-system-edge]",
-		subgroup = "planets",
-		gravity_pull = 70,
-		distance = 4.5,
-		orientation = 0.35,
-		magnitude = 1.0,
-		label_orientation = 0.15,
-		asteroid_spawn_influence = 1,
-		asteroid_spawn_definitions = asteroid_spawns2,
-		solar_power_in_space = 15000
-	},
-	{
-		type = "space-connection",
-		name = "slp-vulcanus-sun",
-		subgroup = "planet-connections",
-		from = "vulcanus",
-		to = "slp-solar-system-sun",
-		order = "a",
-		length = 10000,
-		asteroid_spawn_definitions = asteroid_spawns_travel
-	},
-	{
-		type = "space-connection",
-		name = "slp-nauvis-sun",
-		subgroup = "planet-connections",
-		from = "nauvis",
-		to = "slp-solar-system-sun",
-		order = "b",
-		length = 30000,
-		asteroid_spawn_definitions = asteroid_spawns_travel2
-	},
-	{
-		type = "space-connection",
-		name = "slp-sun-to-sun",
-		subgroup = "planet-connections",
-		from = "slp-solar-system-sun",
-		to = "slp-solar-system-sun2",
-		order = "c",
-		length = 5000,
-		asteroid_spawn_definitions = asteroid_spawns_sun_to_sun
-	}
 })
+
+-- Default asteroid spawns for dyson_sphere_lib.add_sun (data.lua); the library itself defines no location or route.
+return {
+	outer = asteroid_spawns,
+	inner = asteroid_spawns2,
+	travel = asteroid_spawns_travel,
+	travel_far = asteroid_spawns_travel2,
+	inner_travel = asteroid_spawns_sun_to_sun,
+}

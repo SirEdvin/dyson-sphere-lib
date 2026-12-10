@@ -14,7 +14,7 @@ data:extend(
 	{
 		type = "tool",
 		name = "slp-sun-science-pack",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/icons/sun-science-pack.png",
+		icon = "__dyson-sphere-lib__/graphics/icons/sun-science-pack.png",
 		subgroup = "science-pack",
 		color_hint = { text = "W" },
 		order = "r",
@@ -31,8 +31,8 @@ data:extend(
 	{
 		type = "item",
 		name = "slp-sun-fuel",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/icons/sun-fuel.png",
-		fuel_category = "chemical",
+		icon = "__dyson-sphere-lib__/graphics/icons/sun-fuel.png",
+		fuel_categories = {"chemical"},
 		fuel_value = "10GJ",
 		fuel_acceleration_multiplier = 3.5,
 		fuel_top_speed_multiplier = 1.5,
@@ -49,8 +49,8 @@ data:extend(
 	{
 		type = "item",
 		name = "slp-sun-fuel-mk2",
-		icon = "__slp-dyson-sphere-beomyo__/graphics/icons/sun-fuel.png",
-		fuel_category = "chemical",
+		icon = "__dyson-sphere-lib__/graphics/icons/sun-fuel.png",
+		fuel_categories = {"chemical"},
 		fuel_value = "10GJ",
 		fuel_acceleration_multiplier = 3.5,
 		fuel_top_speed_multiplier = 1.5,

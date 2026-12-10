@@ -1,0 +1,8 @@
+{
+    "name": "dyson-sphere-lib-smoke",
+    "version": "0.0.1",
+    "factorio_version": "2.1",
+    "title": "Dyson Sphere Library smoke fixture (test only)",
+    "author": "SirEdvin",
+    "dependencies": ["base", "space-age", "dyson-sphere-lib"]
+}

@@ -14,12 +14,19 @@ local function init_storage()
         generators_anim = {},
         generators_text = {},
         generators_text2 = {},
-        dysonsphere = 0
+        dysonsphere = {},
+        receiver_pool = {}
     }
     for k, v in pairs(defaults) do
         if storage[k] == nil then storage[k] = v end
     end
 end
+
+-- For other mods' scripts: read a pool, or assign satellites to a receiver without the GUI.
+remote.add_interface("dyson-sphere-lib", {
+    satellites = function(pool) return storage.dysonsphere[pool] or 0 end,
+    assign = function(entity, count) return assign_receiver(entity, count) end,
+})
 
 script.on_configuration_changed(init_storage)
 script.on_init(init_storage)
