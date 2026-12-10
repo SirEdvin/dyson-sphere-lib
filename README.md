@@ -1,5 +1,7 @@
 # Dyson Sphere Library
 
+This is an AI-coded, unofficial library fork of [beomyo's SLP - Dyson Sphere Reworked Fork](https://mods.factorio.com/mod/slp-dyson-sphere-beomyo), itself a fork of [SLywnow's SLP - Dyson Sphere Reworked](https://mods.factorio.com/mod/slp-dyson-sphere-reworked). All credit for the original mod goes to its authors; report problems with this library here, not to them.
+
 A Factorio 2.1 / Space Age library mod: Dyson sphere satellites, energy receivers, plasma items and their researches,
 with **no sun of its own**. Another mod creates sun orbits with one function call, one per star if it wants, and each
 gets its own pool of satellites.

@@ -5,7 +5,7 @@
     "title": "Dyson Sphere Library",
     "author": "SirEdvin, beomyo, SLywnow",
     "homepage": "https://github.com/SirEdvin/dyson-sphere-lib",
-    "description": "Library: Dyson sphere satellites, receivers and researches with no sun of its own. Another mod calls dyson_sphere_lib.add_sun{...} to create a sun orbit per star, each with its own satellite pool. Does nothing until a mod defines a sun. Fork of SLP - Dyson Sphere Reworked.",
+    "description": "Unofficial AI-coded library fork of SLP - Dyson Sphere Reworked. Dyson sphere satellites, receivers and researches with no sun of its own. Another mod calls dyson_sphere_lib.add_sun{...} to create a sun orbit per star, each with its own satellite pool. Does nothing until a mod defines a sun.",
     "dependencies": [
         "base >= 2.1.0",
         "space-age",
